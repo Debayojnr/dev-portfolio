@@ -1,0 +1,15 @@
+# Installed packages. Anyone can rebuild them from package-lock.json.
+node_modules
+
+# Build output and SvelteKit's generated files. Made fresh on every build.
+/build
+/.svelte-kit
+
+# Local settings and secrets. This site has none yet, but the rule is here
+# before one ever appears.
+.env
+.env.*
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db

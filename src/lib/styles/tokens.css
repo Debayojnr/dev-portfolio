@@ -1,0 +1,148 @@
+/* src/lib/styles/tokens.css
+   Every design decision lives here, once, as a CSS custom property.
+   Components use these names and never raw values.
+
+   WHERE THESE RULES COME FROM (the same materials as the AnnyBest store):
+   - Volkan's palette cards: every colour code below is his, untouched.
+   - Andrew's anti-slop list: one accent and one neutral, 3 shades each;
+     at most 4 type sizes; Regular and Bold only; no dividers; no pills.
+   - Unvibe (publikphigor): cool palette, every contrast pair calculated,
+     no gradients, no fonts from the overused list.
+   - Make Interfaces Feel Better, Emil Kowalski, Vercel guidelines: the
+     motion and press values at the bottom.
+*/
+
+:root {
+  /* ---------- Colour: Volkan's Indigo (accent) + Slate (neutral) ----------
+     WHY Indigo + Slate: both cool (Unvibe rule 7), and different from the
+     AnnyBest Coral + Stone, so the portfolio is its own brand.
+     Contrast, calculated (WCAG 2.2, body text needs 4.5):
+       ink on page 13.01, quiet on page 6.48, accent on page 5.46,
+       white on accent 6.52, accent-tint on accent-deep 13.45,
+       ink on accent-tint 13.04, accent on accent-tint 5.47.
+     WHERE IT CAN BREAK: a new text/background pair must be calculated
+     before it ships. Slate 600 looks like a fine grey but fails on page. */
+  --page: #e7ebf3;          /* Slate 100: the page ground */
+  --card: #ffffff;          /* white panels sitting on the page */
+  --quiet: #4f5359;         /* Slate 700: secondary text */
+  --ink: #21242a;           /* Slate 900: main text */
+
+  --accent-tint: #e4ebfe;   /* Indigo 100: soft blocks, avatar ground */
+  --accent: #3a4fd1;        /* Indigo 600: links, the main action */
+  --accent-deep: #10175f;   /* Indigo 900: the footer block */
+  --on-accent: #ffffff;     /* text on --accent */
+
+  /* Photos get a 1px outline at 10% black, so a white screenshot doesn't
+     melt into a white card (Make Interfaces Feel Better). */
+  --photo-edge: rgb(0 0 0 / 0.1);
+
+  /* ---------- Type ----------
+     Unbounded for headings: chunky and wide, it carries the personality
+     the way the type posts showed. Onest for reading: clear at small sizes.
+     Neither is on Unvibe's or Andrew's banned lists, and both are free
+     (SIL Open Font License) and self-hosted.
+     No monospace anywhere (Andrew). Figures use tabular digits instead. */
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, sans-serif;
+
+  /* Four sizes, no more (Andrew). Heading and display grow on desktop. */
+  --text-small: 0.875rem;   /* 14px: captions, facts */
+  --text-body: 1.0625rem;   /* 17px: reading text */
+  --text-heading: 1.625rem; /* 26px phone, 36px desktop */
+  --text-display: 2.25rem;  /* 36px phone, 60px desktop */
+
+  --leading-body: 1.55;
+  --leading-heading: 1.15;
+  --leading-display: 1.04;
+
+  --regular: 400;
+  --bold: 700;
+
+  --measure: 62ch;
+
+  /* ---------- Space: one scale for everything ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  --page-max: 76rem;
+  --gutter: var(--space-4);
+
+  /* ---------- Shape: three radii (Unvibe) ----------
+     Nested corners are concentric: an inner radius is the outer one minus
+     the padding between them. */
+  --radius-1: 10px;   /* buttons */
+  --radius-2: 18px;   /* screenshots, demo panels */
+  --radius-3: 28px;   /* the big cards */
+
+  /* ---------- Motion ----------
+     Emil Kowalski: under 300ms for anything people trigger, ease out,
+     transform and opacity only. Frequency test: the more often a thing
+     happens, the less it moves. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-tap: 120ms;     /* press */
+  --duration-quick: 220ms;   /* hover, swaps */
+  --duration-reveal: 480ms;  /* the one hero entrance */
+  --press-scale: 0.96;       /* Make Interfaces Feel Better: exactly 0.96 */
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--space-6);
+    --text-heading: 2.25rem;
+    --text-display: 3.75rem;
+  }
+}
+
+/* Less motion asked for: every duration becomes 0, so transitions end
+   instantly and keyframe animations finish on their first frame. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-tap: 0ms;
+    --duration-quick: 0ms;
+    --duration-reveal: 0ms;
+  }
+}
+
+/* ---------- Shared keyframes ---------- */
+
+/* Hero entrance (transitions.dev Texts reveal): rise 12px and fade in. */
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Number pop-in (transitions.dev): a changed digit rises into place. */
+@keyframes digit {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Success check (transitions.dev): the tick draws itself. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,3 @@
+# Every page on this site is public and meant to be found.
+User-agent: *
+Allow: /

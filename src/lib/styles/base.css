@@ -1,0 +1,146 @@
+/* src/lib/styles/base.css
+   How plain HTML looks before any component styles it. Values come from
+   tokens.css; this file holds rules. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings in the display face. Balance keeps two-line headings even
+   (Vercel, Make Interfaces Feel Better). Big type gets pulled in a little. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--bold);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+strong {
+  font-weight: var(--bold);
+}
+
+/* Visible focus on every background. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Figures in tabular digits so totals don't jitter as they change. */
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Buttons ----------
+   Every button and button-like link shares the press: it shrinks to
+   exactly 0.96 while held, so a tap feels answered. Hover only exists for
+   a real mouse (Emil: phones have no hover, and a sticky hover state after
+   a tap looks like a bug). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  font: inherit;
+  font-weight: var(--bold);
+  text-decoration: none;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  transition:
+    transform var(--duration-tap) var(--ease-out),
+    background-color var(--duration-quick) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(var(--press-scale));
+}
+
+/* The quiet version: for everything that isn't the one main action. */
+.btn.quiet {
+  color: var(--ink);
+  background: var(--card);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--accent-deep);
+  }
+  .btn.quiet:hover {
+    background: var(--accent-tint);
+  }
+}
+
+/* Screenshots: rounded, with the thin outline so white sites don't melt
+   into white cards. outline-offset -1px draws it inside the edge. */
+.shot {
+  border-radius: var(--radius-2);
+  outline: 1px solid var(--photo-edge);
+  outline-offset: -1px;
+  background: var(--card);
+}
+
+/* Visually hidden but read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
